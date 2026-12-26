@@ -42,7 +42,7 @@ try{map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org
  map.on('dragstart',()=>{follow=false;$('loc').classList.remove('on')});
  let warned=0;map.on('error',()=>{if(!navigator.onLine&&!warned++)toast('You are offline. Saved map areas still work.')});
 }catch(e){toast('The map could not start on this browser. Routes and photos still work.',8000)}
-function mark(ll,cls,txt,fn,label){const b=document.createElement(fn?'button':'div');b.className='pin '+cls;b.textContent=txt;if(fn){b.onclick=e=>{e.stopPropagation();fn()};b.setAttribute('aria-label',label||txt)}marks.push(new maplibregl.Marker({element:b}).setLngLat(ll).addTo(map))}
+function mark(ll,cls,txt,fn,label){const b=document.createElement(fn?'button':'div');b.className='pin '+cls;b.textContent=txt;if(fn){b.onclick=e=>{e.stopPropagation();fn()};b.setAttribute('aria-label',label||txt)}marks.push(new maplibregl.Marker({element:b}).setLngLat(ll).addTo(map));b.setAttribute('aria-label',label||(txt=='H'?'Start and finish':String(txt)))}
 function paint(fit){if(!ready)return;marks.forEach(m=>m.remove());marks=[];const s=D.starts[S.start];
  map.getSource('all').setData(FC(cur?[]:D.rides.map(r=>line(legs(r).flatMap(l=>dec(l[2]))))));
  const L=cur?legs(cur):[];map.getSource('route').setData(FC(L.length?[line((S.live?L.slice(Math.min(S.live.i,L.length-1)):L).flatMap(l=>dec(l[2])))]:[]));

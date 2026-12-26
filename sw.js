@@ -1,5 +1,5 @@
 // Change V whenever any app file changes, so phones pick up the new copy.
-const V='rides-2',TILES='rides-tiles',SHELL=['./','index.html','app.css','app.js','data.js','manifest.webmanifest','icon-180.png','icon-192.png','vendor/maplibre-gl.js','vendor/maplibre-gl.css'];
+const V='rides-3',TILES='rides-tiles',SHELL=['./','index.html','app.css','app.js','data.js','manifest.webmanifest','icon-180.png','icon-192.png','vendor/maplibre-gl.js','vendor/maplibre-gl.css'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(V);await c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})));
  const t=await(await c.match('data.js')).text(),P=JSON.parse(t.slice(t.indexOf('=')+1).replace(/;\s*$/,'')).photos;
  await Promise.allSettled(Object.values(P).map(p=>c.add(p.f)));self.skipWaiting()})()));
